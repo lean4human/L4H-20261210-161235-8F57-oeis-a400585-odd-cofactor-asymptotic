@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let\n$$\na(n)=\\sum_{\\substack{d\\mid n\\\\ n/d\\text{ odd}}}\\binom{d}{2},\n$$\nwhere the sum is over positive divisors $d$ of $n$.",
+      "id": "odd-cofactor-divisor-weight",
+      "lean_fragment": "noncomputable def A400585Target.a (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, if Odd (n / d) then d.choose 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{N}a(k)\\sim \\frac{7\\zeta(3)}{48}\\,N^3",
+      "id": "positive-prefix",
+      "lean_fragment": "noncomputable def A400585Target.S (N : ℕ) : ℝ :=\n  ∑ n ∈ Ioc 0 N, (A400585Target.a n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\zeta(3)=\\sum_{m=1}^{\\infty}m^{-3}$.",
+      "id": "reciprocal-cube-series",
+      "lean_fragment": "noncomputable def A400585Target.Z3 : ℝ :=\n  ∑' q : ℕ, 1 / ((q + 1 : ℕ) : ℝ)^3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that\n$$\n\\sum_{k=1}^{N}a(k)\\sim \\frac{7\\zeta(3)}{48}\\,N^3\n\\qquad\\text{as }N\\to\\infty\\text{ through positive integers},\n$$\nwhere $\\zeta(3)=\\sum_{m=1}^{\\infty}m^{-3}$. Here $\\sim$ means that the ratio of the two sides tends to $1$.",
+      "id": "cubic-ratio-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun N : ℕ => A400585Target.S N / ((7 * A400585Target.Z3 / 48) * (N : ℝ)^3))\n    atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f5df058792a07d8d5a78c25880b318b0f1e8654",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full cubic asymptotic as a real ratio limit over every positive integer endpoint and defines the reciprocal-cube series explicitly.",
+      "credit": "Václav Kotěšovec proposed the asymptotic on 1 October 2026 in the OEIS entry authored by Jishnu Babu Ranitha. Trureturing supplies the fixed Lean proof.",
+      "motivation": "OEIS A400585 assigns binomial weights to divisors with an odd cofactor. The conjecture asks for the leading growth of their cumulative sum.",
+      "statement": "For each positive integer $n$, let\n$$\na(n)=\\sum_{\\substack{d\\mid n\\\\ n/d\\text{ odd}}}\\binom{d}{2},\n$$\nwhere the sum is over positive divisors $d$ of $n$. Prove that\n$$\n\\sum_{k=1}^{N}a(k)\\sim \\frac{7\\zeta(3)}{48}\\,N^3\n\\qquad\\text{as }N\\to\\infty\\text{ through positive integers},\n$$\nwhere $\\zeta(3)=\\sum_{m=1}^{\\infty}m^{-3}$. Here $\\sim$ means that the ratio of the two sides tends to $1$.",
+      "title": "Cubic asymptotic for partial sums of odd-cofactor divisor weights in OEIS A400585"
+    },
+    "zh": {
+      "contribution": "冻结目标把完整的三次渐近式写成沿全体正整数的实数比值极限，并显式定义倒数立方级数。",
+      "credit": "Václav Kotěšovec 于 2026 年 10 月 1 日在 Jishnu Babu Ranitha 创建的 OEIS 条目中提出渐近猜想。固定的 Lean 证明来自 Trureturing。",
+      "motivation": "OEIS A400585 对余因子为奇数的除数赋予二项式权重。猜想要求确定这些权重逐项累加后的主导增长。",
+      "statement": "对每个正整数 $n$，定义\n$$\na(n)=\\sum_{\\substack{d\\mid n\\\\ n/d\\text{ 为奇数}}}\\binom{d}{2},\n$$\n其中求和遍历 $n$ 的正除数 $d$。证明当 $N$ 沿正整数趋于无穷时，\n$$\n\\sum_{k=1}^{N}a(k)\\sim \\frac{7\\zeta(3)}{48}\\,N^3,\n$$\n其中 $\\zeta(3)=\\sum_{m=1}^{\\infty}m^{-3}$，符号 $\\sim$ 表示两边的比值趋于 $1$。",
+      "title": "OEIS A400585 奇数余因子除数和的部分和渐近式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161235-8F57-oeis-a400585-odd-cofactor-asymptotic",
+  "review_scope": {
+    "boundary_cases": "Index one is included in the prefix. The Lean value at index zero is outside the OEIS sequence range and the eventual positive tail that defines the limit.",
+    "correspondence": {
+      "conclusion": "The real positive-prefix sum divided by its prescribed real cubic main term tends to one along the full natural tail.",
+      "correspondence": "The divisor finset, exact quotient parity, interval Ioc 0 N, shifted cubic series and real Tendsto expression encode the source definition and asymptotic term by term.",
+      "definitions": "FORMULA entry 1 defines the binomial divisor weights through quotient parity. The frozen text spells out the standard series for zeta of three.",
+      "hypotheses": "Sequence indices and divisors are positive integers. The limit ranges over all positive integer endpoints, with a real ratio and a real reciprocal-cube series.",
+      "reviewer": "site-review-4uYfYC0LyBKrZ6i5vM7IjSNASZBroM3WJJKhKau_ktE",
+      "scope": "The target covers the single asymptotic conjecture in FORMULA entry 3. The generating function, recurrence, coefficient identity and sigma-function formula are presented as source assertions.",
+      "source_statement": "OEIS A400585 revision 22, FORMULA entry 3, conjectures that the prefix from index 1 is asymptotic to seven times zeta of three times the cube of its endpoint divided by forty-eight."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its three mathematical objects locally. The separate proof citation uses the Trureturing theorem at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "domains": "The coefficient sum has natural arguments and values. The prefix casts each summand to the reals, and both the cubic reciprocal series and the normalized limit are real.",
+    "nonvacuity": "The natural endpoint domain has arbitrarily large positive members, and the convergent positive reciprocal-cube series yields a nonzero cubic denominator for each of them.",
+    "preparer": "site-publication-8f5df058792a07d8d5a78c25880b318b0f1e8654",
+    "reviewer": "site-review-4uYfYC0LyBKrZ6i5vM7IjSNASZBroM3WJJKhKau_ktE",
+    "source_sha256": "ee885fd32fae7f03000732e63e5f005664d968c5c17585fc3a971e81ce110db9",
+    "target_digest": "9471da992c912792df1726292b4cc7313299322ed99ec312b4d2117ebaf39fd0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "A400585, revision 22, FORMULA, third entry, the conjecture signed 1 October 2026. The sequence definition is the first FORMULA entry, and OFFSET gives the starting index 1.",
+    "path": "README.md",
+    "prior_credit": "Václav Kotěšovec proposed the asymptotic on 1 October 2026 in OEIS A400585, the entry authored by Jishnu Babu Ranitha. The fixed Trureturing theorem proves the full real ratio limit along the natural numbers for the same divisor sum and the same cubic coefficient.",
+    "revision": "8f5df058792a07d8d5a78c25880b318b0f1e8654",
+    "sha256": "ee885fd32fae7f03000732e63e5f005664d968c5c17585fc3a971e81ce110db9"
+  },
+  "source_digest": "ee885fd32fae7f03000732e63e5f005664d968c5c17585fc3a971e81ce110db9",
+  "sources": {
+    "README.md": {
+      "sha256": "ee885fd32fae7f03000732e63e5f005664d968c5c17585fc3a971e81ce110db9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology Finset\n\n/-- Divisors with odd quotient, weighted by the binomial coefficient. -/\nnoncomputable def A400585Target.a (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, if Odd (n / d) then d.choose 2 else 0\n\n/-- Partial sum starting at index one, viewed in the reals. -/\nnoncomputable def A400585Target.S (N : ℕ) : ℝ :=\n  ∑ n ∈ Ioc 0 N, (A400585Target.a n : ℝ)\n\n/-- The sum of the reciprocal cubes of the positive integers. -/\nnoncomputable def A400585Target.Z3 : ℝ :=\n  ∑' q : ℕ, 1 / ((q + 1 : ℕ) : ℝ)^3\n\n/-- The ratio specified in the A400585 conjecture. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun N : ℕ => A400585Target.S N / ((7 * A400585Target.Z3 / 48) * (N : ℝ)^3))\n    atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "9471da992c912792df1726292b4cc7313299322ed99ec312b4d2117ebaf39fd0"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the divisor 1 contributes choose(1, 2) = 0. The natural input n = 0 lies outside the source sequence and outside the positive prefix.",
+      "clause": "odd-cofactor-divisor-weight",
+      "conclusion": "A400585Target.a gives the natural-number value of the FORMULA entry. The if-then-else contributes zero for every even cofactor.",
+      "definitions": "Nat.divisors enumerates the positive divisors for positive n. The quotient n / d is exact on this set, and d.choose 2 is the source binomial weight.",
+      "dependencies": "The frozen target uses Mathlib natural divisors, parity, exact division on divisible inputs and the natural binomial coefficient.",
+      "hypotheses": "Positivity is imposed by the source index range and by the divisor finset. Oddness is a condition on the cofactor n / d inside the sum.",
+      "nonvacuity": "At n = 6 both 2 and 6 have odd cofactors, giving choose(2, 2) + choose(6, 2) = 16 as in the source example.",
+      "quantifiers": "For each positive integer n, the definition ranges over every positive divisor d of n and retains each divisor whose cofactor is odd.",
+      "scope_and_credit": "OEIS A400585 FORMULA entry 1 supplies the defining sum in Jishnu Babu Ranitha’s sequence entry. Kotěšovec’s signed conjecture appears in entry 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the sum consists of a single term a(1). At N = 0 the finset is empty, and this initial value has no effect on the limit.",
+      "clause": "positive-prefix",
+      "conclusion": "A400585Target.S N is precisely the numerator of the real ratio formed from the source sum from k = 1 through k = N, including N.",
+      "definitions": "On natural numbers, Finset.Ioc 0 N consists of the indices 0 < k ≤ N. Casting each natural summand to the reals gives the real prefix.",
+      "dependencies": "The prefix uses the audited divisor-weight definition, the Mathlib finite interval and the natural-to-real cast, which preserves finite sums.",
+      "hypotheses": "The source starts the sum at 1 and uses a positive integer endpoint. The target allows every such endpoint and every parity of the endpoint.",
+      "nonvacuity": "Every positive endpoint has a nonempty index interval. At N = 2 the prefix is a(1) + a(2) = 1, so the statistic takes nonzero values.",
+      "quantifiers": "For every positive integer N, the prefix includes each natural index k satisfying 1 ≤ k ≤ N. The enclosing limit ranges over all sufficiently large N.",
+      "scope_and_credit": "The index range is written directly as k = 1 through n in Kotěšovec’s conjecture, and the OEIS OFFSET field records the first index 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 0 the summand is 1, the term m = 1 in the manuscript. Every subsequent term has a positive denominator.",
+      "clause": "reciprocal-cube-series",
+      "conclusion": "The real Z3 in the Lean cubic coefficient equals the frozen manuscript’s ζ(3) and uses the reciprocal third power in each summand.",
+      "definitions": "Z3 is the real infinite sum of 1 divided by the cube of the real cast of q + 1. This is the positive-integer series for ζ(3).",
+      "dependencies": "The definition uses Mathlib real inversion, powers and infinite sums. The standard convergent p-series interpretation identifies the resulting value.",
+      "hypotheses": "The shift makes every denominator positive. The real p-series with exponent 3 is summable since 3 > 1.",
+      "nonvacuity": "The reciprocal-cube series converges, and its positive initial term together with nonnegative other terms gives Z3 > 0.",
+      "quantifiers": "The series ranges over every natural q. Its translated index m = q + 1 runs once over each positive integer m.",
+      "scope_and_credit": "The source conjecture names ζ(3). The frozen manuscript supplies its standard reciprocal-cube expansion as an explicit definition for the Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator vanishes at N = 0 and Lean gives the quotient its totalized value there. The tail N ≥ 1 determines the atTop limit.",
+      "clause": "cubic-ratio-limit",
+      "conclusion": "The requested direction is the positive assertion that the ratio of the prefix to (7ζ(3)/48)N³ tends to the real number one.",
+      "definitions": "After the three frozen definitions are expanded, the function is the positive prefix divided by the real product of 7ζ(3)/48 and N cubed.",
+      "dependencies": "The proposition depends on the audited divisor sum, prefix and real reciprocal series, with Mathlib’s natural atTop filter and real neighborhood filter.",
+      "hypotheses": "For each positive N the real denominator is positive since ζ(3) is positive. The source has no further conditions on N.",
+      "nonvacuity": "The natural atTop filter has nonempty tails, and the ratio has nonzero denominator at every positive index, so the asserted limit governs an actual sequence.",
+      "quantifiers": "Tendsto atTop on ℕ ranges over all sufficiently large natural indices. Positive natural indices are cofinal, exactly as the manuscript’s limit requires.",
+      "scope_and_credit": "Kotěšovec signed the full asymptotic on 1 October 2026. The fixed Trureturing result proves that full ratio limit in the same positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb672191ecde2c2dbcdfc0a2ef19dbe9e4fd662395bcec42da0db14469e7029f",
+  "repository": "lean4human/L4H-20261210-161235-8F57-oeis-a400585-odd-cofactor-asymptotic",
+  "reviewer_operation": "site-review-4uYfYC0LyBKrZ6i5vM7IjSNASZBroM3WJJKhKau_ktE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete asymptotic in revision 22 of OEIS A400585 against its sequence definition, its OFFSET, both decoded statement and assumption pairs, and the frozen README and Lean target. The audit covers the odd-cofactor binomial divisor weight, the positive prefix, the real reciprocal-cube coefficient and the unrestricted ratio limit to one. The entry presents a single conjecture, signed by Kotěšovec, and states the neighboring identities and recurrence as assertions. The Trureturing citation covers the same unfettered natural tail and retains the original question classification.",
+  "source_digest": "ee885fd32fae7f03000732e63e5f005664d968c5c17585fc3a971e81ce110db9",
+  "target_id": "proposition"
+}
