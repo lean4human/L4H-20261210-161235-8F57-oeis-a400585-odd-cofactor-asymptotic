@@ -24,6 +24,30 @@
           "value": "该三次渐近式刻画了奇数余因子除数权重累加后的主导增长，并用 $\\zeta(3)$ 给出其系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one is included in the prefix. The Lean value at index zero is outside the OEIS sequence range and the eventual positive tail that defines the limit.",
+        "correspondence": {
+          "conclusion": "The real positive-prefix sum divided by its prescribed real cubic main term tends to one along the full natural tail.",
+          "correspondence": "The divisor finset, exact quotient parity, interval Ioc 0 N, shifted cubic series and real Tendsto expression encode the source definition and asymptotic term by term.",
+          "definitions": "FORMULA entry 1 defines the binomial divisor weights through quotient parity. The frozen text spells out the standard series for zeta of three.",
+          "hypotheses": "Sequence indices and divisors are positive integers. The limit ranges over all positive integer endpoints, with a real ratio and a real reciprocal-cube series.",
+          "reviewer": "site-review-4uYfYC0LyBKrZ6i5vM7IjSNASZBroM3WJJKhKau_ktE",
+          "scope": "The target covers the single asymptotic conjecture in FORMULA entry 3. The generating function, recurrence, coefficient identity and sigma-function formula are presented as source assertions.",
+          "source_statement": "OEIS A400585 revision 22, FORMULA entry 3, conjectures that the prefix from index 1 is asymptotic to seven times zeta of three times the cube of its endpoint divided by forty-eight."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its three mathematical objects locally. The separate proof citation uses the Trureturing theorem at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "domains": "The coefficient sum has natural arguments and values. The prefix casts each summand to the reals, and both the cubic reciprocal series and the normalized limit are real.",
+        "evidence": {
+          "audit_sha256": "9e28c89e42485d2f923e6499d5baab9bfe67a9f52dd6a5e31eff53a82fbe706a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb672191ecde2c2dbcdfc0a2ef19dbe9e4fd662395bcec42da0db14469e7029f"
+        },
+        "nonvacuity": "The natural endpoint domain has arbitrarily large positive members, and the convergent positive reciprocal-cube series yields a nonzero cubic denominator for each of them.",
+        "preparer": "site-publication-8f5df058792a07d8d5a78c25880b318b0f1e8654",
+        "reviewer": "site-review-4uYfYC0LyBKrZ6i5vM7IjSNASZBroM3WJJKhKau_ktE",
+        "source_sha256": "ee885fd32fae7f03000732e63e5f005664d968c5c17585fc3a971e81ce110db9",
+        "target_digest": "9471da992c912792df1726292b4cc7313299322ed99ec312b4d2117ebaf39fd0"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "8f5df058792a07d8d5a78c25880b318b0f1e8654",
         "sha256": "ee885fd32fae7f03000732e63e5f005664d968c5c17585fc3a971e81ce110db9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9471da992c912792df1726292b4cc7313299322ed99ec312b4d2117ebaf39fd0"
     }
   }
